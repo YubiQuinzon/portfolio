@@ -1,0 +1,36 @@
+/* Dashboard-only motion. No homepage selectors or data-dependent geometry changes. */
+.dashboard-page .dashboard-wrap .estimate{isolation:isolate}
+.dashboard-page .estimate::before,.dashboard-page .estimate::after{content:"";position:absolute;pointer-events:none;z-index:-1;border-radius:50%;aspect-ratio:1;}
+.dashboard-page .estimate::before{width:clamp(180px,30vw,350px);right:-24%;top:-38%;border:1px solid color-mix(in srgb,var(--accent-text) 24%,transparent);box-shadow:0 0 0 18px color-mix(in srgb,var(--accent-text) 5%,transparent),0 0 0 42px color-mix(in srgb,var(--accent-text) 4%,transparent);animation:yq-orbit-breathe 8s ease-in-out infinite;}
+.dashboard-page .estimate::after{width:clamp(180px,30vw,350px);right:-24%;top:-38%;border:1px dashed color-mix(in srgb,var(--accent-text) 28%,transparent);animation:yq-orbit-rotate 30s linear infinite;}
+.dashboard-page .dashboard-art{position:relative;isolation:isolate;}
+.dashboard-page .dashboard-art::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,transparent 38%,#ffc28110 49%,transparent 61%);animation:yq-art-sweep 9s ease-in-out infinite;}
+.dashboard-page .facts dl>div{transition:border-color 280ms ease,background-color 280ms ease,transform 280ms ease,box-shadow 280ms ease;}
+@media(hover:hover) and (pointer:fine){.dashboard-page .facts dl>div:hover{transform:translateY(-3px);border-color:var(--accent-text);box-shadow:0 6px 14px #211c1910}.dashboard-page .dashboard-wrap .spark:hover b{filter:brightness(1.12)}}
+.dashboard-page .filters input,.dashboard-page .filters select{transition:border-color 240ms ease,box-shadow 240ms ease;}
+.dashboard-page .filters input:focus,.dashboard-page .filters select:focus{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent-text) 12%,transparent)}
+.dashboard-page .game-panel .spark b{animation:yq-bar-reveal .7s cubic-bezier(.22,.61,.36,1) both;transform-origin:left center;overflow:hidden;}
+.dashboard-page .game-panel .spark b::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 28%,#ffffff38 50%,transparent 72%);animation:yq-bar-sheen 1s ease-out both;animation-delay:calc(var(--yq-stagger,0ms) + 200ms);}
+.dashboard-page #log tr:nth-child(2){--yq-stagger:45ms}.dashboard-page #log tr:nth-child(3){--yq-stagger:90ms}.dashboard-page #log tr:nth-child(4){--yq-stagger:135ms}.dashboard-page #log tr:nth-child(5){--yq-stagger:180ms}.dashboard-page #log tr:nth-child(6){--yq-stagger:225ms}.dashboard-page #log tr:nth-child(7){--yq-stagger:270ms}.dashboard-page #log tr:nth-child(8){--yq-stagger:315ms}.dashboard-page #log tr:nth-child(9){--yq-stagger:360ms}.dashboard-page #log tr:nth-child(10){--yq-stagger:405ms}
+.dashboard-page .game-panel .spark b{animation-delay:var(--yq-stagger,0ms)}
+.dashboard-page #trend-chart .trend-path{animation-duration:1s;animation-timing-function:cubic-bezier(.22,.61,.36,1)}
+.dashboard-page #trend-chart .trend-area{animation-duration:.95s}
+.dashboard-page #trend-chart circle{transform-box:fill-box;transform-origin:center;animation:yq-point-in .42s cubic-bezier(.2,.7,.3,1) both;}
+.dashboard-page #trend-chart .threshold{animation:yq-line-in .6s ease-out both;}
+.dashboard-page .model-panel summary span{transition:transform 350ms cubic-bezier(.22,.61,.36,1)}
+.dashboard-page .model-panel[open] .model-steps{animation:yq-detail-in .4s ease-out both}
+.dashboard-page .yq-motion-paused::before,.dashboard-page .yq-motion-paused::after{animation-play-state:paused!important}
+@keyframes yq-orbit-breathe{0%,100%{transform:scale(.94);opacity:.55}50%{transform:scale(1.05);opacity:.9}}
+@keyframes yq-orbit-rotate{to{transform:rotate(360deg)}}
+@keyframes yq-art-sweep{0%,65%{transform:translateX(-100%);opacity:0}75%{opacity:.9}95%,100%{transform:translateX(100%);opacity:0}}
+@keyframes yq-bar-reveal{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes yq-bar-sheen{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes yq-point-in{from{opacity:.25;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+@keyframes yq-line-in{from{opacity:.35}to{opacity:1}}
+@keyframes yq-detail-in{from{opacity:.6;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.dashboard-page .dashboard-wrap *,.dashboard-page .dashboard-wrap *::before,.dashboard-page .dashboard-wrap *::after{animation:none!important;transition:none!important;}}
+
+/* Data stays readable while offscreen. Play only when the corresponding viewport target is reached. */
+.dashboard-page .yq-motion-enabled .game-panel #log tr:not(.yq-motion-play) .spark b,
+.dashboard-page .yq-motion-enabled .game-panel #log tr:not(.yq-motion-play) .spark b::after,
+.dashboard-page .yq-motion-enabled #trend-chart:not(.yq-motion-play) :is(.trend-path,.trend-area,circle,.threshold){animation:none!important}

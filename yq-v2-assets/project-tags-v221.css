@@ -1,0 +1,4 @@
+/* Only project cards; no global or theme changes. */
+.site .project .preview-tags{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;margin-top:12px;padding:0;overflow:visible;max-height:none}
+.site .project .tags span{max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.25;flex-shrink:0}
+.site .project:has(details[open]) .preview-tags{display:none}
