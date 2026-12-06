@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "The Game Room",
+  "short_name": "Game Room",
+  "description": "Six party games, playable offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#29231F",
+  "theme_color": "#29231F",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
