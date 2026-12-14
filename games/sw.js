@@ -1,6 +1,6 @@
 /* Game Room only. Build replaces the version and shared CSS path. */
 const PREFIX='yq-game-room-';
-const CACHE=PREFIX+'35ffddfc69c4ba3b';
+const CACHE=PREFIX+'v2.2.6-content-cleanup';
 const base=self.registration.scope;
 const url=p=>new URL(p,base).href;
 const CORE=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','pwa.js','../yq-v2-assets/site-356090bf4b.css','../yq-v2-assets/dashboard.css','../yq-v2-assets/games.css','../yq-v2-assets/dashboard-theme.js','../yq-v2-assets/games.js','../yq-v2-assets/logo-5154048061.svg','../yq-v2-assets/logo-09b48efb89.svg'].map(url);
