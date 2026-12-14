@@ -1,9 +1,9 @@
 /* Game Room only. Build replaces the version and shared CSS path. */
 const PREFIX='yq-game-room-';
-const CACHE=PREFIX+'v2.2.6-content-cleanup';
+const CACHE=PREFIX+'c4d119937a649d02';
 const base=self.registration.scope;
 const url=p=>new URL(p,base).href;
-const CORE=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','pwa.js','../yq-v2-assets/site-356090bf4b.css','../yq-v2-assets/dashboard.css','../yq-v2-assets/games.css','../yq-v2-assets/dashboard-theme.js','../yq-v2-assets/games.js','../yq-v2-assets/logo-5154048061.svg','../yq-v2-assets/logo-09b48efb89.svg'].map(url);
+const CORE=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','pwa.js','../yq-v2-assets/site-356090bf4b.css','../yq-v2-assets/dashboard.css','../yq-v2-assets/games.css','../yq-v2-assets/dashboard-theme.js','../yq-v2-assets/games.js','../yq-v2-assets/mystery-data.js','../yq-v2-assets/mystery.js','../yq-v2-assets/logo-5154048061.svg','../yq-v2-assets/logo-09b48efb89.svg'].map(url);
 const coreSet=new Set(CORE);
 const fontHosts=new Set(['fonts.googleapis.com','fonts.gstatic.com']);
 const isFont=u=>u.protocol==='https:'&&fontHosts.has(u.hostname);

@@ -2,7 +2,7 @@
   "id": "./",
   "name": "The Game Room",
   "short_name": "Game Room",
-  "description": "Six party games, playable offline.",
+  "description": "Seven party games, playable offline.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
