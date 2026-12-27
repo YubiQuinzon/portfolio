@@ -1,0 +1,53 @@
+
+/* Game 08 — Road to 82–0, approved V0.3. All styles scoped. */
+.game-room .r82{max-width:850px;margin:auto;min-width:0}
+.game-room .r82 *{box-sizing:border-box}
+.game-room .r82 .r82-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.game-room .r82 h3{font-size:20px;margin:0;letter-spacing:-.035em}
+.game-room .r82 .r82-sub{font-size:13px;margin-top:6px;color:var(--muted)}
+.game-room .r82 .r82-intro{margin-bottom:24px}
+.game-room .r82 .r82-progress{display:flex;gap:5px;margin:8px 0 24px}
+.game-room .r82 .r82-progress i{height:4px;background:var(--line);flex:1;transition:background .35s}
+.game-room .r82 .r82-progress i.on{background:var(--accent)}
+.game-room .r82 .r82-slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:8px 0}
+.game-room .r82 button{min-height:44px;cursor:pointer}
+.game-room .r82 .r82-slot{min-width:0;min-height:86px;padding:8px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink);transition:background .3s,border-color .3s,transform .3s}
+.game-room .r82 .r82-slot b{font:600 11px var(--mono);color:var(--accent)}
+.game-room .r82 .r82-slot span{font-size:12px;line-height:1.25;overflow-wrap:anywhere;max-width:100%}
+.game-room .r82 .r82-slot small{font-size:10px;color:var(--muted)}
+.game-room .r82 .r82-slot.filled{border-color:var(--accent);box-shadow:inset 0 -3px var(--caramel)}
+.game-room .r82 .r82-slot.active{outline:2px solid var(--accent);outline-offset:1px}
+.game-room .r82 .r82-slot.target{border:2px dashed var(--accent)}
+.game-room .r82 .r82-hint{font-size:12px;min-height:20px;margin:8px 0 16px}
+.game-room .r82 .r82-machine{position:relative;background:#211c19;color:#fff7ed;border:1px solid #59483d;border-radius:9px;padding:24px 16px;overflow:hidden;margin:16px 0;text-align:center}
+.game-room .r82 .r82-machine .mono,.game-room .r82 .r82-result .mono{color:#e2bc99}
+.game-room .r82 .r82-court{position:absolute;inset:0;width:100%;height:100%;opacity:.12;pointer-events:none}
+.game-room .r82 .r82-content{position:relative}
+.game-room .r82 .r82-reels{display:grid;grid-template-columns:1.25fr 1fr;gap:8px;margin:16px 0}
+.game-room .r82 .r82-reel{height:100px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#392b23;border:1px solid #896b50;border-radius:6px;padding:8px}
+.game-room .r82 .r82-reel strong{display:block;font:800 clamp(20px,4.5vw,29px)/1.14 var(--display);letter-spacing:-.035em;color:#fff7ed!important;text-shadow:none!important;opacity:1;overflow-wrap:normal}
+.game-room .r82 .r82-reel.locked{background:#493529;border-color:#d7a77e}
+.game-room .r82 .r82-reel.rolling strong{animation:r82roll .14s linear infinite;filter:none}
+.game-room .r82 .r82-reel.locked strong{animation:r82lock .4s ease-out}
+.game-room .r82 .r82-machine button{background:#a8754f;border:1px solid #c39167;color:#211c19;width:100%;font-weight:750}
+.game-room .r82 .r82-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.game-room .r82 .r82-choice{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;gap:4px;min-height:64px;overflow-wrap:anywhere}
+.game-room .r82 .r82-choice small{font:11px var(--mono);color:var(--muted)}
+.game-room .r82 .r82-choice.selected{border-color:var(--accent);box-shadow:inset 3px 0 var(--caramel)}
+.game-room .r82 .r82-preview{background:var(--panel);border:1px solid var(--accent);border-radius:8px;padding:16px;margin:16px 0;animation:r82enter .3s both}
+.game-room .r82 .r82-playername{font-size:21px;font-weight:750;line-height:1.2;letter-spacing:-.04em}
+.game-room .r82 .r82-statgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+.game-room .r82 .r82-stat{padding:12px 4px;text-align:center;border-radius:5px;background:var(--bg);border:1px solid var(--line)}
+.game-room .r82 .r82-stat strong{display:block;font-size:28px;font-weight:750;line-height:1.2;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.game-room .r82 .r82-stat small{display:block;color:var(--muted);font-size:11px}
+.game-room .r82 .r82-assign{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.game-room .r82 .r82-assign button{flex:1}
+.game-room .r82 .r82-result{background:#211c19;color:#fff7ed;padding:24px 16px;text-align:center;border-radius:8px;margin:16px 0}
+.game-room .r82 .r82-record{font-size:64px;line-height:1.15;letter-spacing:-.07em;font-weight:800;font-variant-numeric:tabular-nums}
+.game-room .r82 .r82-record.perfect{color:#e2b68d}
+.game-room .r82 .r82-ratingrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.game-room .r82 .r82-foot{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
+@keyframes r82roll{from{transform:translateY(-15px);opacity:.6}to{transform:translateY(15px);opacity:1}}
+@keyframes r82lock{from{transform:translateY(-14px)}70%{transform:translateY(3px)}to{transform:translateY(0)}}
+@keyframes r82enter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(max-width:420px){.game-room .r82 .r82-slots{gap:4px}.game-room .r82 .r82-slot span{font-size:10px}.game-room .r82 .r82-choice{font-size:12px;padding:8px}.game-room .r82 .r82-reel strong{font-size:20px}.game-room .r82 .r82-stat strong{font-size:25px}.game-room .r82 .r82-machine{padding:16px 10px}}
